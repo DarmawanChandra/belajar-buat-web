@@ -17,7 +17,7 @@ html, body, [class*="st-"] { font-family: 'Plus Jakarta Sans', sans-serif; }
 .kartu { background: linear-gradient(145deg,#1c2340,#161c34); border: 1px solid #2c3560;
   border-radius: 24px; padding: 56px 24px; text-align: center; margin: 16px 0;
   box-shadow: 0 18px 40px rgba(0,0,0,.35); }
-.kartu h2 { font-size: 2.6rem; font-weight: 800; margin: 0; overflow-wrap: anywhere; }
+.kartu .kata { font-size: 2.6rem; font-weight: 800; margin: 0; overflow-wrap: anywhere; }
 .kartu .arti { color: #b9a6ff; font-size: 1.4rem; margin-top: 16px; }
 .kartu .contoh { color: #9aa3c7; font-style: italic; margin-top: 8px; }
 .stButton button, .stFormSubmitButton button { border-radius: 14px; font-weight: 600; width: 100%; }
@@ -44,21 +44,21 @@ def halaman_latihan():
     if not antrean:
         pesan = "Beres untuk hari ini 🎉" if db.semua() else "Belum ada kata"
         saran = "Sampai ketemu besok." if db.semua() else "Tambahkan kata pertamamu di tab Tambah."
-        kartu(f'<h2>{pesan}</h2><div class="contoh">{saran}</div>')
+        kartu(f'<div class="kata">{pesan}</div><div class="contoh">{saran}</div>')
         return
     k = antrean[0]
     st.caption(f"{len(antrean)} kata menunggu")
-    isi = f"<h2>{escape(k['inggris'])}</h2>"
+    isi = f'<div class="kata">{escape(k["inggris"])}</div>'
     if st.session_state.get("buka"):
         isi += f'<div class="arti">{escape(k["arti"])}</div>'
         isi += f'<div class="contoh">{escape(k["contoh"])}</div>'
         kartu(isi)
         kiri, kanan = st.columns(2)
-        kiri.button("Salah", key="salah", on_click=nilai, args=(k["id"], False))
-        kanan.button("Benar", key="benar", on_click=nilai, args=(k["id"], True))
+        kiri.button("Salah", key="salah", on_click=nilai, args=(k["id"], False), width="stretch")
+        kanan.button("Benar", key="benar", on_click=nilai, args=(k["id"], True), width="stretch")
     else:
         kartu(isi)
-        st.button("Lihat arti", type="primary", on_click=buka_arti)
+        st.button("Lihat arti", type="primary", on_click=buka_arti, width="stretch")
 
 
 def halaman_tambah():
